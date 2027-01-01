@@ -29,7 +29,7 @@ A home mostra até 4 posts e 3 projetos; as páginas dedicadas mostram as listas
 
 HTML5, CSS com tokens do Material Design 3, JavaScript em estilo ES5 dentro de IIFEs e SVG inline para os ícones. O conteúdo é renderizado no navegador com `createElement` e `textContent` a partir de `window.GibsonContent`.
 
-## Como rodar
+## Como iniciar
 
 Abra `index.html` no navegador. Para servir localmente:
 
