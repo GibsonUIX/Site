@@ -1,0 +1,644 @@
+.season-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint style;
+}
+
+:root[data-accent="halloween"] .season-layer--halloween,
+:root[data-accent="natal"] .season-layer--natal,
+:root[data-accent="ano-novo"] .season-layer--ano-novo {
+  display: block;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.season-layer--halloween {
+  --fx-1: 200, 106, 16;
+  --fx-2: 114, 64, 196;
+  --fx-3: 86, 134, 22;
+  --fx-bat: 84, 44, 152;
+  --fx-hi: 61, 52, 40;
+  --fx-glow-1: 0.14;
+  --fx-glow-2: 0.12;
+}
+
+.season-layer--natal {
+  --fx-1: 28, 108, 59;
+  --fx-2: 186, 26, 26;
+  --fx-3: 176, 128, 0;
+  --fx-hi: 61, 82, 70;
+  --fx-snow: #6f8f82;
+  --fx-snow-soft: #93aaa1;
+  --fx-glow-1: 0.13;
+  --fx-glow-2: 0.12;
+}
+
+.season-layer--ano-novo {
+  --fx-1: 176, 128, 0;
+  --fx-2: 0, 83, 219;
+  --fx-3: 159, 59, 92;
+  --fx-hi: 117, 91, 0;
+  --fx-glow-1: 0.15;
+  --fx-glow-2: 0.12;
+}
+
+:root[data-theme="dark"] .season-layer--halloween {
+  --fx-1: 255, 183, 131;
+  --fx-2: 212, 187, 255;
+  --fx-3: 157, 215, 96;
+  --fx-bat: 212, 187, 255;
+  --fx-hi: 255, 255, 255;
+  --fx-glow-1: 0.2;
+  --fx-glow-2: 0.18;
+}
+
+:root[data-theme="dark"] .season-layer--natal {
+  --fx-1: 138, 216, 156;
+  --fx-2: 255, 180, 171;
+  --fx-3: 245, 190, 55;
+  --fx-hi: 255, 255, 255;
+  --fx-snow: #ffffff;
+  --fx-snow-soft: #d6e4ff;
+  --fx-glow-1: 0.18;
+  --fx-glow-2: 0.17;
+}
+
+:root[data-theme="dark"] .season-layer--ano-novo {
+  --fx-1: 236, 194, 70;
+  --fx-2: 180, 197, 255;
+  --fx-3: 255, 177, 196;
+  --fx-hi: 255, 255, 255;
+  --fx-glow-1: 0.2;
+  --fx-glow-2: 0.17;
+}
+
+.season-layer::before,
+.season-layer::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+}
+
+.season-layer--halloween::before {
+  top: -24vmax;
+  right: -16vmax;
+  width: 64vmax;
+  height: 64vmax;
+  background: radial-gradient(
+    circle,
+    rgba(var(--fx-1), var(--fx-glow-1)) 0%,
+    rgba(var(--fx-1), 0) 64%
+  );
+  animation: fx-glow-a 17s ease-in-out infinite alternate;
+}
+
+.season-layer--halloween::after {
+  bottom: -28vmax;
+  left: -16vmax;
+  width: 72vmax;
+  height: 72vmax;
+  background: radial-gradient(
+    circle,
+    rgba(var(--fx-2), var(--fx-glow-2)) 0%,
+    rgba(var(--fx-2), 0) 64%
+  );
+  animation: fx-glow-b 21s ease-in-out infinite alternate;
+}
+
+.season-layer--natal::before {
+  top: -26vmax;
+  left: -14vmax;
+  width: 64vmax;
+  height: 64vmax;
+  background: radial-gradient(
+    circle,
+    rgba(var(--fx-1), var(--fx-glow-1)) 0%,
+    rgba(var(--fx-1), 0) 64%
+  );
+  animation: fx-glow-a 19s ease-in-out infinite alternate;
+}
+
+.season-layer--natal::after {
+  right: -16vmax;
+  bottom: -26vmax;
+  width: 68vmax;
+  height: 68vmax;
+  background: radial-gradient(
+    circle,
+    rgba(var(--fx-3), var(--fx-glow-2)) 0%,
+    rgba(var(--fx-3), 0) 64%
+  );
+  animation: fx-glow-b 23s ease-in-out infinite alternate;
+}
+
+.season-layer--ano-novo::before {
+  top: -24vmax;
+  right: -12vmax;
+  width: 62vmax;
+  height: 62vmax;
+  background: radial-gradient(
+    circle,
+    rgba(var(--fx-1), var(--fx-glow-1)) 0%,
+    rgba(var(--fx-1), 0) 64%
+  );
+  animation: fx-glow-a 18s ease-in-out infinite alternate;
+}
+
+.season-layer--ano-novo::after {
+  bottom: -28vmax;
+  left: -14vmax;
+  width: 70vmax;
+  height: 70vmax;
+  background: radial-gradient(
+    circle,
+    rgba(var(--fx-2), var(--fx-glow-2)) 0%,
+    rgba(var(--fx-2), 0) 64%
+  );
+  animation: fx-glow-b 22s ease-in-out infinite alternate;
+}
+
+@keyframes fx-glow-a {
+  from {
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(-4vmax, 3vmax, 0) scale(1.08);
+  }
+}
+
+@keyframes fx-glow-b {
+  from {
+    opacity: 0.7;
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(4vmax, -3vmax, 0) scale(1);
+  }
+}
+
+.fx-bat {
+  position: absolute;
+  top: var(--y);
+  left: 0;
+  width: calc(64px * var(--s, 1));
+  height: calc(32px * var(--s, 1));
+  opacity: var(--o, 0.8);
+  animation: fx-bat-fly var(--dur, 28s) linear var(--delay, 0s) infinite;
+}
+
+.fx-bat--reverse {
+  animation-direction: reverse;
+}
+
+.fx-bat__drift {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: fx-bat-drift var(--drift-dur, 3s) ease-in-out var(--delay, 0s)
+    infinite alternate;
+}
+
+.fx-bat__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: rgb(var(--fx-bat));
+  filter: drop-shadow(0 0 8px rgba(var(--fx-2), 0.28));
+  animation: fx-bat-flap var(--flap, 0.42s) ease-in-out infinite alternate;
+}
+
+.fx-bat__svg path {
+  fill: currentColor;
+}
+
+.fx-bat__eye {
+  fill: rgb(var(--fx-1));
+}
+
+@keyframes fx-bat-fly {
+  from {
+    transform: translate3d(-18vw, 0, 0);
+  }
+
+  to {
+    transform: translate3d(116vw, var(--dy, 6vh), 0);
+  }
+}
+
+@keyframes fx-bat-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(var(--tilt-a, -8deg));
+  }
+
+  to {
+    transform: translate3d(0, var(--bob, -10px), 0) rotate(var(--tilt-b, 6deg));
+  }
+}
+
+@keyframes fx-bat-flap {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(0.42);
+  }
+}
+
+.fx-ember {
+  position: absolute;
+  bottom: -3vh;
+  left: var(--x);
+  width: var(--s, 4px);
+  height: var(--s, 4px);
+  border-radius: 50%;
+  background-color: rgb(var(--c));
+  box-shadow: 0 0 10px 2px rgba(var(--c), 0.55);
+  opacity: 0;
+  animation: fx-ember-rise var(--dur, 12s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes fx-ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+
+  12% {
+    opacity: var(--o, 0.85);
+  }
+
+  50% {
+    transform: translate3d(
+        calc(var(--drift, 24px) * 0.5),
+        -46vh,
+        0
+      )
+      scale(1);
+  }
+
+  85% {
+    opacity: var(--o, 0.85);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 24px), -96vh, 0) scale(0.35);
+  }
+}
+
+.fx-snow {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s, 4px);
+  height: var(--s, 4px);
+  opacity: 0;
+  animation: fx-snow-fall var(--dur, 18s) linear var(--delay, 0s) infinite;
+}
+
+.fx-snow--dot {
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.fx-snow--flake {
+  background: none;
+}
+
+.fx-snow__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  animation: fx-snow-spin var(--spin, 9s) linear infinite;
+}
+
+.fx-snow--reverse .fx-snow__svg {
+  animation-direction: reverse;
+}
+
+@keyframes fx-snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12vh, 0);
+  }
+
+  6% {
+    opacity: var(--o, 0.8);
+  }
+
+  25% {
+    transform: translate3d(var(--sway, 18px), 22vh, 0);
+  }
+
+  50% {
+    opacity: var(--o, 0.8);
+    transform: translate3d(calc(var(--sway, 18px) * -0.7), 50vh, 0);
+  }
+
+  75% {
+    transform: translate3d(calc(var(--sway, 18px) * 0.8), 78vh, 0);
+  }
+
+  94% {
+    opacity: var(--o, 0.8);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--sway, 18px) * -0.3), 112vh, 0);
+  }
+}
+
+@keyframes fx-snow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fx-sparkle {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--s, 9px);
+  height: var(--s, 9px);
+  background-color: rgb(var(--c, var(--fx-3)));
+  clip-path: polygon(
+    50% 0%,
+    61% 39%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0% 50%,
+    39% 39%
+  );
+  opacity: 0;
+  animation: fx-twinkle var(--tw-dur, 2.8s) ease-in-out var(--delay, 0s)
+    infinite alternate;
+}
+
+@keyframes fx-twinkle {
+  from {
+    opacity: 0.08;
+    transform: scale(0.45) rotate(0deg);
+  }
+
+  to {
+    opacity: var(--o, 0.9);
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+.fx-firework {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 0;
+  height: 0;
+}
+
+.fx-firework__rocket {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 2px;
+  height: var(--rocket-h, 110px);
+  border-radius: 999px;
+  background: linear-gradient(
+    to top,
+    rgba(var(--c), 0) 0%,
+    rgba(var(--c), 0.9) 72%,
+    rgb(var(--fx-hi)) 100%
+  );
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: fx-rocket var(--cycle, 9s) linear var(--delay, 0s) infinite both;
+}
+
+@keyframes fx-rocket {
+  0%,
+  1% {
+    opacity: 0;
+    transform: translate3d(0, var(--rocket-h, 110px), 0) scaleY(0.6);
+  }
+
+  3% {
+    opacity: 0.9;
+  }
+
+  6% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+
+  7.5%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scaleY(0.3);
+  }
+}
+
+.fx-firework__flash {
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--fx-hi), 0.95) 0%,
+    rgba(var(--c), 0.85) 28%,
+    rgba(var(--c), 0) 70%
+  );
+  opacity: 0;
+  animation: fx-flash var(--cycle, 9s) ease-out var(--delay, 0s) infinite both;
+}
+
+@keyframes fx-flash {
+  0%,
+  6% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  7.5% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+
+  13% {
+    opacity: 0.35;
+    transform: scale(1.5);
+  }
+
+  18%,
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+.fx-firework__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(var(--c), 0.85);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: fx-ring var(--cycle, 9s) ease-out var(--delay, 0s) infinite both;
+}
+
+@keyframes fx-ring {
+  0%,
+  6.5% {
+    width: 18px;
+    height: 18px;
+    opacity: 0;
+  }
+
+  8.5% {
+    opacity: 0.55;
+  }
+
+  24% {
+    width: var(--ring-size, 180px);
+    height: var(--ring-size, 180px);
+    opacity: 0.06;
+  }
+
+  30%,
+  100% {
+    width: var(--ring-size, 180px);
+    height: var(--ring-size, 180px);
+    opacity: 0;
+  }
+}
+
+.fx-spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--s, 4px);
+  height: var(--h, var(--s, 4px));
+  margin: calc(var(--h, var(--s, 4px)) / -2) 0 0 calc(var(--s, 4px) / -2);
+  border-radius: 999px;
+  background-color: rgb(var(--c));
+  box-shadow: 0 0 6px 1px rgba(var(--c), 0.7);
+  opacity: 0;
+  animation: fx-spark var(--cycle, 9s) cubic-bezier(0.16, 0.72, 0.3, 1)
+    var(--delay, 0s) infinite both;
+}
+
+@keyframes fx-spark {
+  0%,
+  6.5% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(var(--a, 0deg)) scale(0.2);
+  }
+
+  8% {
+    opacity: 1;
+    transform: translate3d(calc(var(--tx) * 0.12), calc(var(--ty) * 0.12), 0)
+      rotate(var(--a, 0deg)) scale(1);
+  }
+
+  18% {
+    opacity: 0.95;
+    transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--a, 0deg))
+      scale(0.92);
+  }
+
+  25% {
+    opacity: 0.5;
+    transform: translate3d(
+        calc(var(--tx) * 1.08),
+        calc(var(--ty) * 1.08 + var(--drop, 18px)),
+        0
+      )
+      rotate(var(--a, 0deg)) scale(0.68);
+  }
+
+  31%,
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(var(--tx) * 1.14),
+        calc(var(--ty) * 1.14 + var(--drop, 18px) * 2.5),
+        0
+      )
+      rotate(var(--a, 0deg)) scale(0.28);
+  }
+}
+
+.fx-confetti {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--w, 6px);
+  height: var(--h, 12px);
+  border-radius: var(--r, 1px);
+  background-color: rgb(var(--c));
+  opacity: 0;
+  animation: fx-confetti-fall var(--dur, 12s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes fx-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg) rotateY(0deg);
+  }
+
+  7% {
+    opacity: var(--o, 0.9);
+  }
+
+  35% {
+    transform: translate3d(var(--drift, 30px), 34vh, 0)
+      rotate(calc(var(--spin, 540deg) * 0.35)) rotateY(120deg);
+  }
+
+  70% {
+    transform: translate3d(calc(var(--drift, 30px) * -0.6), 74vh, 0)
+      rotate(calc(var(--spin, 540deg) * 0.7)) rotateY(240deg);
+  }
+
+  92% {
+    opacity: var(--o, 0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--drift, 30px) * 0.4), 114vh, 0)
+      rotate(var(--spin, 540deg)) rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-layer {
+    display: none !important;
+  }
+}

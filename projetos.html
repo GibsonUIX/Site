@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark" data-accent="vermelho" data-lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Todas as ferramentas e projetos úteis, com status, stack, objetivos, progresso e próximos passos, cada item atualizado por aqui."
+      data-i18n-attr="content:projects.page.description"
+    />
+    <title data-i18n="projects.page.metaTitle">Projetos — GibsonUIX</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/page.css" />
+    <link rel="stylesheet" href="styles/content.css" />
+    <link rel="stylesheet" href="styles/reveal.css" />
+    <link rel="stylesheet" href="styles/seasonal.css" />
+    <script src="js/core/i18n.js"></script>
+    <script src="js/core/theme.js"></script>
+    <script src="js/core/reveal.js"></script>
+  </head>
+
+  <body id="topo" data-page="projects">
+    <a class="skip-link" href="#conteudo" data-i18n="a11y.skip"
+      >Pular para o conteúdo</a
+    >
+
+    <div
+      class="season-layer season-layer--halloween"
+      data-season-fx="halloween"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="season-layer season-layer--natal"
+      data-season-fx="natal"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="season-layer season-layer--ano-novo"
+      data-season-fx="ano-novo"
+      aria-hidden="true"
+    ></div>
+
+    <svg
+      class="icon-sprite"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <symbol id="icon-settings" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M19.43 12.98c.04-.32.07-.64.07-.98 0-.34-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.09-.16-.26-.25-.44-.25-.06 0-.12.01-.17.03l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.06-.02-.12-.03-.18-.03-.17 0-.34.09-.43.25l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98 0 .33.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.09.16.26.25.44.25.06 0 .12-.01.17-.03l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.06.02.12.03.18.03.17 0 .34-.09.43-.25l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zm-1.98-1.71c.04.31.05.52.05.73 0 .21-.02.43-.05.73l-.14 1.13.89.7 1.08.84-.7 1.21-1.27-.51-1.04-.42-.9.68c-.43.32-.84.56-1.25.73l-1.06.43-.16 1.13-.2 1.35h-1.4l-.19-1.35-.16-1.13-1.06-.43c-.43-.18-.83-.41-1.23-.71l-.91-.7-1.06.43-1.27.51-.7-1.21 1.08-.84.89-.7-.14-1.13c-.03-.31-.05-.54-.05-.74s.02-.43.05-.73l.14-1.13-.89-.7-1.08-.84.7-1.21 1.27.51 1.04.42.9-.68c.43-.32.84-.56 1.25-.73l1.06-.43.16-1.13.2-1.35h1.39l.19 1.35.16 1.13 1.06.43c.43.18.83.41 1.23.71l.91.7 1.06-.43 1.27-.51.7 1.21-1.07.85-.89.7.14 1.13zM12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"
+        />
+      </symbol>
+
+      <symbol
+        id="icon-sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2.5v2M12 19.5v2M4.57 4.57l1.42 1.42M18.01 18.01l1.42 1.42M2.5 12h2M19.5 12h2M4.57 19.43l1.42-1.42M18.01 5.99l1.42-1.42"
+        />
+      </symbol>
+
+      <symbol
+        id="icon-moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </symbol>
+
+      <symbol
+        id="icon-check"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m5 12.5 4.5 4.5L19 7.5" />
+      </symbol>
+
+      <symbol
+        id="icon-pause"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <rect x="6.5" y="5" width="4" height="14" rx="1.4" />
+        <rect x="13.5" y="5" width="4" height="14" rx="1.4" />
+      </symbol>
+
+      <symbol
+        id="icon-lock"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="5" y="10.5" width="14" height="10" rx="2.5" />
+        <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+      </symbol>
+
+      <symbol
+        id="icon-arrow-up"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 19V5M6.5 10.5 12 5l5.5 5.5" />
+      </symbol>
+
+      <symbol
+        id="icon-arrow-up-right"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M7 17 17 7M8 7h9v9" />
+      </symbol>
+
+      <symbol
+        id="icon-code"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m8.5 7.5-4.5 4.5 4.5 4.5" />
+        <path d="m15.5 7.5 4.5 4.5-4.5 4.5" />
+        <path d="m13.5 4.5-3 15" />
+      </symbol>
+
+      <symbol
+        id="icon-terminal"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m5 7 5 5-5 5" />
+        <path d="M12 17h7" />
+      </symbol>
+
+      <symbol
+        id="icon-hex-nut"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 2.75 20 7.38v9.24l-8 4.63-8-4.63V7.38L12 2.75Z" />
+        <circle cx="12" cy="12" r="3.25" />
+      </symbol>
+
+      <symbol
+        id="icon-chip"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="7" y="7" width="10" height="10" rx="2" />
+        <rect x="10" y="10" width="4" height="4" rx="1" />
+        <path
+          d="M9 4v3M15 4v3M9 17v3M15 17v3M4 9h3M4 15h3M17 9h3M17 15h3"
+        />
+      </symbol>
+
+      <symbol
+        id="icon-containers"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="4" y="4.5" width="7" height="5.5" rx="1.4" />
+        <rect x="13" y="4.5" width="7" height="5.5" rx="1.4" />
+        <rect x="4" y="12" width="7" height="5.5" rx="1.4" />
+        <rect x="13" y="12" width="7" height="5.5" rx="1.4" />
+        <path d="M3 21h18" />
+      </symbol>
+
+      <symbol
+        id="icon-folder"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3.5 6.5h6l2 2h9v9.5a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 18V6.5Z" />
+      </symbol>
+
+      <symbol
+        id="icon-article"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="5" y="3.5" width="14" height="17" rx="2.5" />
+        <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5" />
+      </symbol>
+
+      <symbol
+        id="icon-mail"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+        <path d="m4 7.5 8 5.5 8-5.5" />
+      </symbol>
+
+      <symbol
+        id="icon-home"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 10.5 12 4l8 6.5V20h-5.5v-6h-5v6H4v-9.5Z" />
+      </symbol>
+
+      <symbol
+        id="icon-clock"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7.5V12l3 2" />
+      </symbol>
+
+      <symbol
+        id="icon-calendar"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3.5" y="5.5" width="17" height="15" rx="2.5" />
+        <path d="M3.5 10h17M8 3.5v4M16 3.5v4" />
+      </symbol>
+
+      <symbol
+        id="icon-book"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 6.5C10.3 5 8.2 4.5 5.5 4.5H4v13h1.5c2.7 0 4.8.5 6.5 2 1.7-1.5 3.8-2 6.5-2H20v-13h-1.5c-2.7 0-4.8.5-6.5 2Z" />
+        <path d="M12 6.5v13" />
+      </symbol>
+    </svg>
+
+    <header class="top-app-bar" id="top-app-bar">
+      <div class="top-app-bar__inner container">
+        <a
+          class="brand"
+          href="index.html"
+          aria-label="GibsonUIX — ir para o início"
+          data-i18n-attr="aria-label:topbar.brandAria"
+        >
+          <svg class="icon brand__prompt" aria-hidden="true">
+            <use href="#icon-terminal"></use>
+          </svg>
+          <span class="brand__name" aria-hidden="true">GibsonUIX</span>
+        </a>
+
+        <div
+          class="top-app-bar__actions"
+          role="group"
+          aria-label="Configurações do site"
+          data-i18n-attr="aria-label:topbar.actionsAria"
+        >
+          <div class="topbar-action" id="settings-action">
+            <button
+              type="button"
+              class="md-icon-button"
+              id="settings-button"
+              aria-label="Configurações"
+              data-i18n-attr="aria-label:settings.title"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="settings-menu"
+            >
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-settings"></use>
+              </svg>
+            </button>
+            <span
+              class="md-tooltip"
+              aria-hidden="true"
+              data-i18n="settings.title"
+              >Configurações</span
+            >
+
+            <div
+              class="settings-menu"
+              id="settings-menu"
+              role="dialog"
+              aria-modal="false"
+              aria-labelledby="settings-title"
+              hidden
+            >
+              <h2
+                class="md-title-medium settings-menu__title"
+                id="settings-title"
+                data-i18n="settings.title"
+              >
+                Configurações
+              </h2>
+
+              <section
+                class="settings-section"
+                aria-labelledby="settings-accent-label"
+              >
+                <h3
+                  class="md-title-small settings-section__label"
+                  id="settings-accent-label"
+                  data-i18n="settings.accent"
+                >
+                  Cor de destaque
+                </h3>
+                <div
+                  class="settings-accents"
+                  id="settings-accents"
+                  role="radiogroup"
+                  aria-labelledby="settings-accent-label"
+                >
+                  <button
+                    type="button"
+                    class="md-menu__item settings-accent-row"
+                    role="radio"
+                    aria-checked="false"
+                    data-accent-option="halloween"
+                    tabindex="-1"
+                    disabled
+                  >
+                    <span
+                      class="md-menu__swatch"
+                      data-swatch="halloween"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="md-menu__label md-label-large"
+                      data-i18n="accent.halloween"
+                      >Halloween</span
+                    >
+                    <span
+                      class="md-menu__badge md-label-small"
+                      data-i18n="common.seasonal"
+                      >Sazonal</span
+                    >
+                    <svg class="icon md-menu__lock" aria-hidden="true">
+                      <use href="#icon-lock"></use>
+                    </svg>
+                    <svg class="icon md-menu__check" aria-hidden="true">
+                      <use href="#icon-check"></use>
+                    </svg>
+                    <span
+                      class="visually-hidden"
+                      data-season-hint
+                      data-i18n="season.hint.halloween"
+                      >Disponível em 31 de outubro; libera automaticamente
+                      nessa data.</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    class="md-menu__item settings-accent-row"
+                    role="radio"
+                    aria-checked="false"
+                    data-accent-option="natal"
+                    tabindex="-1"
+                    disabled
+                  >
+                    <span
+                      class="md-menu__swatch"
+                      data-swatch="natal"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="md-menu__label md-label-large"
+                      data-i18n="accent.natal"
+                      >Natal</span
+                    >
+                    <span
+                      class="md-menu__badge md-label-small"
+                      data-i18n="common.seasonal"
+                      >Sazonal</span
+                    >
+                    <svg class="icon md-menu__lock" aria-hidden="true">
+                      <use href="#icon-lock"></use>
+                    </svg>
+                    <svg class="icon md-menu__check" aria-hidden="true">
+                      <use href="#icon-check"></use>
+                    </svg>
+                    <span
+                      class="visually-hidden"
+                      data-season-hint
+                      data-i18n="season.hint.natal"
+                      >Disponível em 24 e 25 de dezembro; libera automaticamente
+                      nessas datas.</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    class="md-menu__item settings-accent-row"
+                    role="radio"
+                    aria-checked="false"
+                    data-accent-option="ano-novo"
+                    tabindex="-1"
+                    disabled
+                  >
+                    <span
+                      class="md-menu__swatch"
+                      data-swatch="ano-novo"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="md-menu__label md-label-large"
+                      data-i18n="accent.ano-novo"
+                      >Ano Novo</span
+                    >
+                    <span
+                      class="md-menu__badge md-label-small"
+                      data-i18n="common.seasonal"
+                      >Sazonal</span
+                    >
+                    <svg class="icon md-menu__lock" aria-hidden="true">
+                      <use href="#icon-lock"></use>
+                    </svg>
+                    <svg class="icon md-menu__check" aria-hidden="true">
+                      <use href="#icon-check"></use>
+                    </svg>
+                    <span
+                      class="visually-hidden"
+                      data-season-hint
+                      data-i18n="season.hint.ano-novo"
+                      >Disponível em 31 de dezembro e 1º de janeiro; libera
+                      automaticamente nessas datas.</span
+                    >
+                  </button>
+                  <hr
+                    class="settings-accents__divider"
+                    role="presentation"
+                  />
+
+                  <div class="settings-accents__grid" role="presentation">
+                    <button
+                      type="button"
+                      class="settings-accent"
+                      role="radio"
+                      aria-checked="false"
+                      data-accent-option="preto"
+                      tabindex="-1"
+                    >
+                      <span class="settings-accent__dot" aria-hidden="true">
+                        <span
+                          class="md-menu__swatch"
+                          data-swatch="preto"
+                        ></span>
+                        <span class="settings-accent__check">
+                          <svg class="icon">
+                            <use href="#icon-check"></use>
+                          </svg>
+                        </span>
+                      </span>
+                      <span
+                        class="md-label-medium"
+                        data-i18n="accent.preto"
+                        >Preto</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="settings-accent"
+                      role="radio"
+                      aria-checked="false"
+                      data-accent-option="roxo"
+                      tabindex="-1"
+                    >
+                      <span class="settings-accent__dot" aria-hidden="true">
+                        <span
+                          class="md-menu__swatch"
+                          data-swatch="roxo"
+                        ></span>
+                        <span class="settings-accent__check">
+                          <svg class="icon">
+                            <use href="#icon-check"></use>
+                          </svg>
+                        </span>
+                      </span>
+                      <span
+                        class="md-label-medium"
+                        data-i18n="accent.roxo"
+                        >Roxo</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="settings-accent"
+                      role="radio"
+                      aria-checked="false"
+                      data-accent-option="rosa"
+                      tabindex="-1"
+                    >
+                      <span class="settings-accent__dot" aria-hidden="true">
+                        <span
+                          class="md-menu__swatch"
+                          data-swatch="rosa"
+                        ></span>
+                        <span class="settings-accent__check">
+                          <svg class="icon">
+                            <use href="#icon-check"></use>
+                          </svg>
+                        </span>
+                      </span>
+                      <span
+                        class="md-label-medium"
+                        data-i18n="accent.rosa"
+                        >Rosa</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="settings-accent"
+                      role="radio"
+                      aria-checked="true"
+                      data-accent-option="vermelho"
+                      tabindex="0"
+                    >
+                      <span class="settings-accent__dot" aria-hidden="true">
+                        <span
+                          class="md-menu__swatch"
+                          data-swatch="vermelho"
+                        ></span>
+                        <span class="settings-accent__check">
+                          <svg class="icon">
+                            <use href="#icon-check"></use>
+                          </svg>
+                        </span>
+                      </span>
+                      <span
+                        class="md-label-medium"
+                        data-i18n="accent.vermelho"
+                        >Vermelho</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="settings-accent"
+                      role="radio"
+                      aria-checked="false"
+                      data-accent-option="laranja"
+                      tabindex="-1"
+                    >
+                      <span class="settings-accent__dot" aria-hidden="true">
+                        <span
+                          class="md-menu__swatch"
+                          data-swatch="laranja"
+                        ></span>
+                        <span class="settings-accent__check">
+                          <svg class="icon">
+                            <use href="#icon-check"></use>
+                          </svg>
+                        </span>
+                      </span>
+                      <span
+                        class="md-label-medium"
+                        data-i18n="accent.laranja"
+                        >Laranja</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="settings-accent"
+                      role="radio"
+                      aria-checked="false"
+                      data-accent-option="amarelo"
+                      tabindex="-1"
+                    >
+                      <span class="settings-accent__dot" aria-hidden="true">
+                        <span
+                          class="md-menu__swatch"
+                          data-swatch="amarelo"
+                        ></span>
+                        <span class="settings-accent__check">
+                          <svg class="icon">
+                            <use href="#icon-check"></use>
+                          </svg>
+                        </span>
+                      </span>
+                      <span
+                        class="md-label-medium"
+                        data-i18n="accent.amarelo"
+                        >Amarelo</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="settings-accent"
+                      role="radio"
+                      aria-checked="false"
+                      data-accent-option="verde"
+                      tabindex="-1"
+                    >
+                      <span class="settings-accent__dot" aria-hidden="true">
+                        <span
+                          class="md-menu__swatch"
+                          data-swatch="verde"
+                        ></span>
+                        <span class="settings-accent__check">
+                          <svg class="icon">
+                            <use href="#icon-check"></use>
+                          </svg>
+                        </span>
+                      </span>
+                      <span
+                        class="md-label-medium"
+                        data-i18n="accent.verde"
+                        >Verde</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="settings-accent"
+                      role="radio"
+                      aria-checked="false"
+                      data-accent-option="ciano"
+                      tabindex="-1"
+                    >
+                      <span class="settings-accent__dot" aria-hidden="true">
+                        <span
+                          class="md-menu__swatch"
+                          data-swatch="ciano"
+                        ></span>
+                        <span class="settings-accent__check">
+                          <svg class="icon">
+                            <use href="#icon-check"></use>
+                          </svg>
+                        </span>
+                      </span>
+                      <span
+                        class="md-label-medium"
+                        data-i18n="accent.ciano"
+                        >Ciano</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="settings-accent"
+                      role="radio"
+                      aria-checked="false"
+                      data-accent-option="azul"
+                      tabindex="-1"
+                    >
+                      <span class="settings-accent__dot" aria-hidden="true">
+                        <span
+                          class="md-menu__swatch"
+                          data-swatch="azul"
+                        ></span>
+                        <span class="settings-accent__check">
+                          <svg class="icon">
+                            <use href="#icon-check"></use>
+                          </svg>
+                        </span>
+                      </span>
+                      <span
+                        class="md-label-medium"
+                        data-i18n="accent.azul"
+                        >Azul</span
+                      >
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section
+                class="settings-section"
+                aria-labelledby="settings-theme-label"
+              >
+                <h3
+                  class="md-title-small settings-section__label"
+                  id="settings-theme-label"
+                  data-i18n="settings.theme"
+                >
+                  Tema
+                </h3>
+                <div
+                  class="md-segmented"
+                  id="settings-theme"
+                  role="radiogroup"
+                  aria-labelledby="settings-theme-label"
+                >
+                  <button
+                    type="button"
+                    class="md-segmented__segment"
+                    role="radio"
+                    aria-checked="true"
+                    data-theme-option="dark"
+                    tabindex="0"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-moon"></use>
+                    </svg>
+                    <span data-i18n="theme.dark">Escuro</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="md-segmented__segment"
+                    role="radio"
+                    aria-checked="false"
+                    data-theme-option="light"
+                    tabindex="-1"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-sun"></use>
+                    </svg>
+                    <span data-i18n="theme.light">Claro</span>
+                  </button>
+                </div>
+              </section>
+
+              <section
+                class="settings-section"
+                aria-labelledby="settings-language-label"
+              >
+                <h3
+                  class="md-title-small settings-section__label"
+                  id="settings-language-label"
+                  data-i18n="settings.language"
+                >
+                  Idioma
+                </h3>
+                <div
+                  class="md-segmented"
+                  id="settings-language"
+                  role="radiogroup"
+                  aria-labelledby="settings-language-label"
+                >
+                  <button
+                    type="button"
+                    class="md-segmented__segment"
+                    role="radio"
+                    aria-checked="true"
+                    data-lang-option="pt"
+                    lang="pt-BR"
+                    tabindex="0"
+                  >
+                    Português
+                  </button>
+                  <button
+                    type="button"
+                    class="md-segmented__segment"
+                    role="radio"
+                    aria-checked="false"
+                    data-lang-option="en"
+                    lang="en"
+                    tabindex="-1"
+                  >
+                    English
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav
+      class="section-tabs"
+      id="section-tabs"
+      aria-label="Seções do site"
+      data-i18n-attr="aria-label:tabs.aria"
+    >
+      <div class="section-tabs__inner container">
+        <a
+          class="section-tab"
+          href="index.html#inicio"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-home"></use>
+          </svg>
+          <span data-i18n="tabs.home">Início</span>
+        </a>
+        <a
+          class="section-tab is-active"
+          href="index.html#projetos"
+          aria-current="page"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-folder"></use>
+          </svg>
+          <span data-i18n="tabs.projects">Projetos</span>
+        </a>
+        <a
+          class="section-tab"
+          href="index.html#blog"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-article"></use>
+          </svg>
+          <span data-i18n="tabs.blog">Blog</span>
+        </a>
+        <a
+          class="section-tab"
+          href="index.html#contato"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-mail"></use>
+          </svg>
+          <span data-i18n="tabs.contact">Contato</span>
+        </a>
+        <a
+          class="section-tab"
+          href="changelog.html"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-clock"></use>
+          </svg>
+          <span data-i18n="tabs.updates">Atualizações</span>
+        </a>
+      </div>
+    </nav>
+
+    <main id="conteudo" tabindex="-1">
+      <section
+        class="section container hub hub--page"
+        id="projetos"
+        aria-labelledby="projects-title"
+      >
+        <header class="section__header">
+          <div>
+            <p
+              class="section__eyebrow md-label-large"
+              data-i18n="projects.eyebrow"
+            >
+              Projetos
+            </p>
+            <h1
+              class="md-display-medium section__title hub-page-head__title"
+              id="projects-title"
+              tabindex="-1"
+              data-i18n="projects.page.title"
+            >
+              Todos os projetos
+            </h1>
+          </div>
+          <p
+            class="md-body-large section__description"
+            data-i18n="projects.page.description"
+          >
+            Todas as ferramentas e projetos úteis, com status, stack, objetivos, progresso e próximos passos, cada item atualizado por aqui.
+          </p>
+        </header>
+
+        <dl
+          class="hub-stats"
+          id="project-stats"
+          aria-label="Resumo dos projetos"
+          data-i18n-attr="aria-label:projects.statsAria"
+        ></dl>
+
+        <div class="hub-toolbar">
+          <div
+            class="hub-filters"
+            id="project-filters"
+            role="group"
+            aria-label="Filtrar por status"
+            data-i18n-attr="aria-label:projects.filter.label"
+          ></div>
+        </div>
+
+        <noscript>
+          <p class="hub-noscript" data-i18n="projects.noscript">
+            Ative o JavaScript para ver os projetos.
+          </p>
+        </noscript>
+
+        <div class="hub-grid projects-grid" id="project-grid"></div>
+
+        <div class="hub-empty md-card" id="project-empty" hidden>
+          <span class="hub-empty__icon" aria-hidden="true">
+            <svg class="icon"><use href="#icon-folder"></use></svg>
+          </span>
+          <h3 class="md-title-medium" data-i18n="projects.emptyTitle">
+            Nenhum projeto por aqui
+          </h3>
+          <p class="md-body-medium" data-i18n="projects.emptyText">
+            Nenhum projeto com esse status por enquanto. Tente outro filtro.
+          </p>
+          <button
+            type="button"
+            class="md-button md-button--outlined"
+            id="project-empty-reset"
+            data-i18n="common.clearFilters"
+          >
+            Limpar filtros
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__inner" data-reveal>
+          <a
+            class="site-footer__brand"
+            href="#topo"
+            aria-label="GibsonUIX — voltar ao topo"
+            data-i18n-attr="aria-label:footer.brandAria"
+          >
+            <svg class="icon site-footer__prompt" aria-hidden="true">
+              <use href="#icon-terminal"></use>
+            </svg>
+            <span class="md-title-small" aria-hidden="true">GibsonUIX</span>
+          </a>
+          <div class="site-footer__actions">
+            <a class="md-button md-button--text" href="changelog.html">
+              <svg class="icon icon--18" aria-hidden="true">
+                <use href="#icon-clock"></use>
+              </svg>
+              <span data-i18n="footer.changelog">Ver changelog</span>
+            </a>
+            <a class="md-button md-button--text site-footer__top" href="#topo">
+              <span data-i18n="footer.backToTop">Voltar ao topo</span>
+              <svg class="icon icon--18" aria-hidden="true">
+                <use href="#icon-arrow-up"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/core/ripple.js"></script>
+    <script src="js/core/seasonal.js"></script>
+    <script src="js/data/content.js"></script>
+    <script src="js/hub.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
